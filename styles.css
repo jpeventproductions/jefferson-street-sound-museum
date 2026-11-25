@@ -44,7 +44,7 @@ button { color:inherit; font:inherit; }
 
 .hero { position:relative; min-height:100svh; overflow:hidden; display:flex; align-items:flex-end; color:var(--cream); background:#111; }
 .hero-photo,.hero-wash { position:absolute; inset:0; }
-.hero-photo { background:url('/images/museum-gathering.webp') center 42%/cover no-repeat; filter:grayscale(1) sepia(.25) contrast(1.15); transform:scale(1.02); }
+.hero-photo { background:url('images/museum-gathering.webp') center 42%/cover no-repeat; filter:grayscale(1) sepia(.25) contrast(1.15); transform:scale(1.02); }
 .hero-wash { background:linear-gradient(90deg,rgba(12,11,8,.92) 0%,rgba(12,11,8,.6) 44%,rgba(12,11,8,.12) 75%),linear-gradient(0deg,rgba(12,11,8,.7),transparent 48%); }
 .hero-copy { position:relative; z-index:2; width:min(840px,90vw); margin:0 0 9vh 7vw; }
 .eyebrow,.kicker { margin:0 0 22px; text-transform:uppercase; letter-spacing:.22em; font-size:1.5rem; font-weight:700; }
