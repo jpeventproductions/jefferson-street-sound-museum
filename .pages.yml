@@ -1,0 +1,94 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: events
+    label: Events Calendar
+    type: file
+    path: data/events.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Event name
+        type: string
+        required: true
+      - name: status
+        label: Status
+        type: select
+        required: true
+        options:
+          values:
+            - name: scheduled
+              label: Scheduled
+            - name: coming-soon
+              label: Coming soon
+            - name: cancelled
+              label: Cancelled
+      - name: date
+        label: Date
+        type: date
+        description: Leave blank until the date is confirmed.
+      - name: time
+        label: Time
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: summary
+        label: Description
+        type: text
+        required: true
+      - name: featured
+        label: Feature on the homepage
+        type: boolean
+      - name: published
+        label: Show on the website
+        type: boolean
+
+  - name: site_settings
+    label: Museum Links and Booking
+    type: file
+    path: data/site-settings.json
+    format: json
+    fields:
+      - name: donation_url
+        label: Main donation link
+        type: string
+        required: true
+      - name: cash_app_url
+        label: Cash App link
+        type: string
+        description: Paste the confirmed link when it is ready.
+      - name: venmo_url
+        label: Venmo link
+        type: string
+        description: Paste the confirmed link when it is ready.
+      - name: google_appointment_url
+        label: Google appointment schedule embed link
+        type: string
+        description: Use the public inline appointment schedule URL from Ryan's calendar.
+      - name: tour_payment_url
+        label: Tour payment link
+        type: string
+        description: Add this to the Google appointment description so it is included in booking confirmations.
+      - name: group_request_email
+        label: Group request recipient
+        type: string
+        required: true
+      - name: group_request_cc
+        label: Group request copy
+        type: string
+      - name: civil_rights_trail_url
+        label: U.S. Civil Rights Trail page
+        type: string
+        required: true
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    templates:
+      update: "Update {name} by {userName}"

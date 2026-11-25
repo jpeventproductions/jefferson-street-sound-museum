@@ -11,6 +11,101 @@ const panelPages = new Set(['museum.html', 'legacy.html', 'community.html', 'vis
 const currentPage = window.location.pathname.split('/').pop();
 const isHomepage = currentPage === 'index.html' || currentPage === '';
 
+const escapeHTML = (value = '') => String(value).replace(/[&<>'"]/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+}[character]));
+
+async function loadMuseumData() {
+  const loadJSON = async (path) => {
+    const response = await fetch(path, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Unable to load ${path}`);
+    return response.json();
+  };
+
+  try {
+    const settings = await loadJSON('data/site-settings.json');
+    document.querySelectorAll('[data-setting-link]').forEach((link) => {
+      const value = settings[link.dataset.settingLink];
+      if (value) link.href = value;
+    });
+
+    document.querySelectorAll('[data-payment-slot]').forEach((slot) => {
+      const value = settings[slot.dataset.paymentSlot];
+      if (!value) return;
+      slot.href = value;
+      slot.classList.remove('is-pending');
+      slot.removeAttribute('aria-disabled');
+      const status = slot.querySelector('[data-link-status]');
+      if (status) status.textContent = 'Give now';
+    });
+
+    const appointmentFrame = document.querySelector('[data-appointment-frame]');
+    const appointmentPending = document.querySelector('[data-appointment-pending]');
+    if (appointmentFrame && settings.google_appointment_url) {
+      appointmentFrame.src = settings.google_appointment_url;
+      appointmentFrame.hidden = false;
+      if (appointmentPending) appointmentPending.hidden = true;
+    }
+
+    const groupForm = document.querySelector('[data-group-tour-form]');
+    if (groupForm) {
+      groupForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(groupForm);
+        const groupName = formData.get('group_name') || 'Group tour request';
+        const lines = [
+          `Contact: ${formData.get('contact_name') || ''}`,
+          `Email: ${formData.get('email') || ''}`,
+          `Phone: ${formData.get('phone') || ''}`,
+          `Group or organization: ${groupName}`,
+          `Number of visitors: ${formData.get('group_size') || ''}`,
+          `Preferred date: ${formData.get('preferred_date') || ''}`,
+          `Alternate date: ${formData.get('alternate_date') || ''}`,
+          '',
+          String(formData.get('notes') || '')
+        ];
+        const recipient = settings.group_request_email || 'ryanwashington1111@gmail.com';
+        const query = new URLSearchParams({
+          cc: settings.group_request_cc || 'jpeventproductions@gmail.com',
+          subject: `JSSM group tour request — ${groupName}`,
+          body: lines.join('\n')
+        });
+        window.location.href = `mailto:${recipient}?${query.toString()}`;
+      });
+    }
+  } catch (error) {
+    console.info('Museum settings are using the built-in page defaults.', error);
+  }
+
+  try {
+    const events = (await loadJSON('data/events.json')).filter((event) => event.published !== false && event.status !== 'cancelled');
+    const feed = document.querySelector('[data-event-feed]');
+    if (feed) {
+      feed.innerHTML = events.map((event) => {
+        const dateLabel = event.date
+          ? new Date(`${event.date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          : 'Coming soon';
+        return `<article class="event-card upcoming"><time><b>${escapeHTML(dateLabel)}</b><span>${event.time ? escapeHTML(event.time) : 'Details soon'}</span></time><div><p>${event.status === 'coming-soon' ? 'Coming soon' : 'Museum event'}</p><h3>${escapeHTML(event.title)}</h3><span>${escapeHTML(event.summary)}${event.location ? `<br><strong>${escapeHTML(event.location)}</strong>` : ''}</span></div></article>`;
+      }).join('');
+    }
+
+    const featured = events.find((event) => event.featured) || events[0];
+    if (featured) {
+      document.querySelectorAll('[data-home-event-title]').forEach((node) => { node.textContent = featured.title; });
+      document.querySelectorAll('[data-home-event-summary]').forEach((node) => { node.textContent = featured.summary; });
+      document.querySelectorAll('[data-home-event-date]').forEach((node) => {
+        node.textContent = featured.date
+          ? new Date(`${featured.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+          : 'Date to be announced';
+      });
+    }
+  } catch (error) {
+    console.info('Event calendar is using the built-in page defaults.', error);
+  }
+}
+
+loadMuseumData();
+
 if (embeddedPanel) document.body.classList.add('is-embedded-panel');
 if (!embeddedPanel && !isHomepage && panelPages.has(currentPage)) {
   window.location.replace(`index.html?panel=${encodeURIComponent(currentPage)}`);
@@ -117,10 +212,6 @@ function paintScrollMotion() {
     const activeProgress = reduceMotion.matches ? 0 : progress;
     heroPoster.style.setProperty('--poster-shift', `${activeProgress * 54}px`);
     heroPoster.style.setProperty('--poster-scale', String(1 + activeProgress * .035));
-    heroRecord.style.setProperty('--hero-record-spin', `${activeProgress * 250}deg`);
-    heroRecord.style.setProperty('--hero-record-shift', `${activeProgress * -64}px`);
-    heroRecord.style.setProperty('--hero-record-scale', String(1 - activeProgress * .18));
-    heroRecord.style.setProperty('--hero-record-opacity', String(1 - activeProgress * .82));
   }
 
   lastY = nextY;
