@@ -202,6 +202,33 @@ footer { padding:90px 7vw 45px; color:var(--cream); background:var(--red); }
 .hours-panel dd { margin:8px 0 0; font:1.5rem/1.6 Georgia,serif; }
 .record-cta { position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; width:170px; aspect-ratio:1; margin-top:35px; border-radius:50%; color:var(--cream); background:repeating-radial-gradient(circle,#111 0 4px,#24221f 5px 7px,#0b0b0a 8px 11px); text-align:center; font:italic 1.5rem Georgia,serif; }
 
+/* Version 10: direct, accessible museum giving page */
+.donate-hero { min-height:56vh; }
+.donate-hero .page-hero-copy { width:min(1040px,100%); }
+.giving-tuesday-tag { display:inline-block; margin:0 0 24px; padding:10px 15px; border:1px solid rgba(217,182,111,.75); color:var(--cream); background:rgba(158,47,37,.48); text-transform:uppercase; letter-spacing:.14em; font-size:1.5rem; font-weight:700; }
+.donate-lead { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr); gap:7vw; align-items:start; }
+.donate-intro h2,.donate-section h2 { margin:0 0 28px; color:var(--red); font:400 clamp(3rem,6vw,5.8rem)/.92 Georgia,serif; letter-spacing:-.05em; }
+.donate-intro p,.donate-section p,.donate-section address { max-width:760px; font:1.5rem/1.75 Georgia,serif; }
+.donate-section address { font-style:normal; }
+.donate-primary { display:inline-flex; align-items:center; justify-content:center; min-width:230px; min-height:74px; margin:24px 0 45px; padding:18px 30px; border:2px solid var(--night); color:var(--cream); background:var(--red); text-transform:uppercase; letter-spacing:.13em; font-size:1.5rem; font-weight:800; box-shadow:9px 9px 0 var(--gold); transition:transform .25s,box-shadow .25s; }
+.donate-primary:hover,.donate-primary:focus-visible { transform:translate(-3px,-3px); box-shadow:12px 12px 0 var(--gold); }
+.giving-panel { padding:42px; color:var(--cream); background:var(--night); box-shadow:18px 18px 0 var(--gold); }
+.giving-panel h2 { margin:0 0 18px; color:var(--cream); font:italic clamp(2.5rem,5vw,4.6rem)/.92 Georgia,serif; }
+.giving-panel>p { color:#d8cfbf; font:1.5rem/1.65 Georgia,serif; }
+.giving-channel { display:block; margin-top:22px; padding:24px; border:1px solid rgba(245,237,219,.45); background:rgba(245,237,219,.05); transition:transform .25s,background .25s; }
+.giving-channel:hover,.giving-channel:focus-visible { transform:translateY(-4px); background:rgba(245,237,219,.11); }
+.giving-channel span { display:block; color:#d0a75d; text-transform:uppercase; letter-spacing:.14em; font-size:1.5rem; font-weight:700; }
+.giving-channel strong { display:block; margin-top:10px; color:var(--cream); font:italic 2rem Georgia,serif; }
+.nonprofit-note { grid-column:1/-1; margin:64px 0 0; padding:30px 34px; border-block:3px double rgba(23,21,16,.55); font:1.5rem/1.7 Georgia,serif; }
+.donate-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:80px; }
+.donate-detail { padding:30px; border:1px solid rgba(23,21,16,.28); background:rgba(245,237,219,.64); }
+.donate-detail h3 { margin:0 0 18px; color:var(--red); font:italic 2rem Georgia,serif; }
+.donate-detail p,.donate-detail address { margin:0; font:1.5rem/1.65 Georgia,serif; }
+.gift-impact { margin-top:100px; padding:65px; color:var(--cream); background:var(--red); box-shadow:18px 18px 0 var(--gold); }
+.gift-impact h2 { color:var(--cream); }
+.gift-impact p { color:var(--cream); }
+.gift-thanks { margin:42px 0 0; color:#f2d99d; font:italic 2rem/1.4 Georgia,serif; }
+
 .news-grooves { display:grid; grid-template-columns:1.2fr .8fr; gap:8vw; align-items:center; padding:85px 7vw; }
 .news-grooves h2 { margin:28px 0; font:400 clamp(3rem,6vw,6rem)/.9 Georgia,serif; letter-spacing:-.05em; }
 .news-grooves h2 em { color:var(--red); font-weight:400; }
@@ -439,6 +466,11 @@ footer { padding:90px 7vw 45px; color:var(--cream); background:var(--red); }
   .page-record-nav .mini-record { width:160px; }
   .page-record-nav .mini-record:last-child { grid-column:1/-1; }
   .hours-panel { padding:34px 28px; box-shadow:10px 10px 0 var(--gold); }
+  .donate-lead { grid-template-columns:1fr; }
+  .giving-panel { padding:34px 28px; box-shadow:10px 10px 0 var(--gold); }
+  .nonprofit-note { margin-top:48px; padding:26px 0; }
+  .donate-details { grid-template-columns:1fr; margin-top:60px; }
+  .gift-impact { margin-top:70px; padding:40px 28px; box-shadow:10px 10px 0 var(--gold); }
   .news-grooves,.calendar-layout,.dashboard-note,.next-event-spotlight { grid-template-columns:1fr; }
   .news-grooves { padding:65px 24px; }
   .news-records { gap:10px; }

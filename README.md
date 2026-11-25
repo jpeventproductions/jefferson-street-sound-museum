@@ -1,4 +1,4 @@
-# Jefferson Street Sound Museum — Concept 09
+# Jefferson Street Sound Museum — Concept 10
 
 A multi-page, GitHub Pages-ready redesign inspired by historic Jefferson Street, archival print, neighborhood record shops, and the museum’s living collection.
 
@@ -16,6 +16,7 @@ Open `index.html` locally or serve this folder with any static web server.
 - Authentic Jefferson Street Sound Museum long-form and tree logos are used throughout the navigation.
 - Record navigation is larger and more legible on desktop and mobile.
 - Donation and membership calls to action receive a dedicated “Support the Sound” section.
+- A dedicated Donate page leads with an immediate giving button, confirmed Cash App and Venmo handles, mail and in-person options, memorial and honor gifts, and the museum’s EIN disclosure.
 - A floating record follows the visitor after scrolling, opening the museum menu while keeping a Home shortcut close by.
 - The homepage Enter record spins, rises and fades with scroll while the poster and archival texture move at a slower depth.
 - Desktop visitors get responsive hover lift, tilt, photo depth and a warm light-and-shadow wash that follows the pointer and gently ebbs with scrolling.

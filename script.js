@@ -7,7 +7,7 @@ let activeMenuTrigger = menuButton;
 let scrollFrame = 0;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const embeddedPanel = window.self !== window.top;
-const panelPages = new Set(['museum.html', 'legacy.html', 'community.html', 'visit.html', 'events.html', 'founders-letter.html']);
+const panelPages = new Set(['museum.html', 'legacy.html', 'community.html', 'visit.html', 'events.html', 'founders-letter.html', 'donate.html']);
 const currentPage = window.location.pathname.split('/').pop();
 const isHomepage = currentPage === 'index.html' || currentPage === '';
 
