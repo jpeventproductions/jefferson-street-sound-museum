@@ -577,3 +577,36 @@ footer { padding:90px 7vw 45px; color:var(--cream); background:var(--red); }
   .event-card time { color:#000; background:#fff; border-right:1px solid #000; }
   [data-reveal] { opacity:1!important; transform:none!important; }
 }
+
+/* Homepage giving and event calendar */
+.header-actions .front-donate { padding:.48em .68em; border:2px solid var(--gold); border-radius:6px; background:#87281f; color:#fff; letter-spacing:0; text-decoration:none; line-height:1.15; white-space:nowrap; }
+.header-actions .front-donate:hover,.header-actions .front-donate:focus-visible { background:var(--cream); color:var(--ink); }
+.series-calendar-link { display:inline-block; margin:.7em 0 .2em; text-decoration:underline; }
+.calendar-controls { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.calendar-controls button { color:var(--ink); background:var(--cream); border:1px solid currentColor; font:inherit; line-height:1.15; padding:.4em .5em; cursor:pointer; }
+.calendar-days .is-concert-day { color:var(--cream); background:var(--red); font-weight:700; border-color:var(--red); }
+.calendar-board>p[hidden],.museum-update[hidden],.group-tour-form[hidden] { display:none; }
+.calendar-board .calendar-legend-event i { border-radius:50%; }
+.calendar-board>p:not(.calendar-legend-event) i { background:var(--gold); }
+.print-only-control,.is-print-calendar a.print-calendar { display:none; }
+.is-print-calendar button.print-only-control { display:inline-block; }
+.booking-grid { grid-template-columns:minmax(0,1fr); max-width:960px; }
+.museum-update { white-space:normal; }
+.museum-update [data-update-body] { white-space:pre-line; max-width:72ch; }
+.museum-update figure { margin:1rem 0 0; }
+.museum-update img { display:block; width:min(100%,680px); height:auto; }
+@media (max-width:800px) {
+  .poster-hero { scroll-margin-top:72px; }
+  body:not(.inner-page) .site-header { padding-inline:12px; }
+  body:not(.inner-page) .wordmark { min-width:0; }
+  body:not(.inner-page) .wordmark img { width:min(190px,29vw); max-width:100%; }
+  body:not(.inner-page) .header-actions { gap:8px; }
+  body:not(.inner-page) .menu-button { letter-spacing:0; }
+}
+@media print {
+  .calendar-controls,.calendar-stack .ticket-button { display:none!important; }
+  .calendar-board { transform:none; box-shadow:none; }
+  .calendar-layout { display:block; }
+  .calendar-board { break-inside:avoid; margin:16px 0; }
+  .calendar-days .is-concert-day { border:2px solid #000; color:#000; background:#fff; }
+}

@@ -85,6 +85,34 @@ content:
         type: string
         required: true
 
+  - name: museum_update
+    label: Latest Museum Update
+    type: file
+    path: data/museum-update.json
+    format: json
+    fields:
+      - name: published
+        label: Show on the website
+        type: boolean
+      - name: title
+        label: Update title
+        type: string
+      - name: date
+        label: Publication date
+        type: date
+      - name: summary
+        label: Recent news or happenings
+        type: text
+      - name: photo
+        label: Museum photo
+        type: image
+      - name: photo_alt
+        label: Photo description for screen readers
+        type: string
+      - name: photo_caption
+        label: Photo caption
+        type: string
+
 settings:
   content:
     merge: true

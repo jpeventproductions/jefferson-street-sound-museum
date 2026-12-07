@@ -6,8 +6,8 @@
   <meta name="description" content="Plan a visit or book a tour at Jefferson Street Sound Museum in Nashville.">
   <title>Visit and Book a Tour | Jefferson Street Sound Museum</title>
   <link rel="icon" href="images/jssm-logo.webp">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script src="script.js?v=11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="script.js?v=12" defer></script>
 </head>
 <body class="inner-page">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -22,7 +22,7 @@
           <iframe data-appointment-frame hidden title="Book a Jefferson Street Sound Museum tour through Google Calendar" loading="lazy"></iframe>
           <div class="appointment-pending" data-appointment-pending><div><p class="eyebrow">Tour appointments</p><h2 id="booking-title">Request a tour</h2><p>Online booking is not available yet. Please <a href="mailto:ryanwashington1111@gmail.com">email the museum</a> to arrange a tour. For a group of 10 or more, use the group tour form.</p></div></div>
         </div>
-        <form class="group-tour-form" data-group-tour-form>
+        <form class="group-tour-form" data-group-tour-form method="post" hidden>
           <p class="eyebrow">Groups of 10 or more</p>
           <h2>Request a group tour.</h2>
           <p>Submitting this form opens an addressed email to the museum team. A request is not confirmed until you receive a reply.</p>
@@ -32,7 +32,7 @@
           <label>Alternate date<input name="alternate_date" type="date"></label>
           <label>Accessibility needs or notes<textarea name="notes"></textarea></label>
           <button type="submit">Prepare tour request email</button>
-        </form>
+        </form><noscript><p>For a group of 10 or more, <a href="mailto:ryanwashington1111@gmail.com?cc=jpeventproductions@gmail.com">email the museum to request a group tour</a>.</p></noscript>
       </div>
     </section>
   </main>

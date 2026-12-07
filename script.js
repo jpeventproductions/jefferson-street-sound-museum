@@ -6,6 +6,8 @@ let lastY = window.scrollY;
 let activeMenuTrigger = menuButton;
 let scrollFrame = 0;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const printCalendar = new URLSearchParams(window.location.search).get('print') === '1';
+if (printCalendar) document.body.classList.add('is-print-calendar');
 const embeddedPanel = window.self !== window.top;
 const panelPages = new Set(['museum.html', 'legacy.html', 'community.html', 'visit.html', 'events.html', 'founders-letter.html', 'donate.html']);
 const currentPage = window.location.pathname.split('/').pop();
@@ -49,6 +51,7 @@ async function loadMuseumData() {
 
     const groupForm = document.querySelector('[data-group-tour-form]');
     if (groupForm) {
+      groupForm.hidden = false;
       groupForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(groupForm);
@@ -79,11 +82,13 @@ async function loadMuseumData() {
 
   try {
     const events = (await loadJSON('data/events.json')).filter((event) => event.published !== false && event.status !== 'cancelled');
+    updateCalendar(events);
     const feed = document.querySelector('[data-event-feed]');
     if (feed) {
       feed.innerHTML = events.map((event) => {
-        const dateLabel = event.date
-          ? new Date(`${event.date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        const date = scheduledDate(event);
+        const dateLabel = date
+          ? date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
           : 'Coming soon';
         return `<article class="event-card upcoming"><time><b>${escapeHTML(dateLabel)}</b><span>${event.time ? escapeHTML(event.time) : 'Details soon'}</span></time><div><p>${event.status === 'coming-soon' ? 'Coming soon' : 'Museum event'}</p><h3>${escapeHTML(event.title)}</h3><span>${escapeHTML(event.summary)}${event.location ? `<br><strong>${escapeHTML(event.location)}</strong>` : ''}</span></div></article>`;
       }).join('');
@@ -100,14 +105,14 @@ async function loadMuseumData() {
       });
     }
   } catch (error) {
+    updateCalendar([]);
     console.info('Event calendar is using the built-in page defaults.', error);
   }
 }
 
-loadMuseumData();
 
 if (embeddedPanel) document.body.classList.add('is-embedded-panel');
-if (!embeddedPanel && !isHomepage && panelPages.has(currentPage)) {
+if (!printCalendar && !embeddedPanel && !isHomepage && panelPages.has(currentPage)) {
   window.location.replace(`index.html?panel=${encodeURIComponent(currentPage)}`);
 }
 
@@ -125,22 +130,111 @@ document.querySelectorAll('[data-next-event-long]').forEach((item) => {
 });
 document.querySelectorAll('[data-next-event-day]').forEach((item) => { item.textContent = String(nextSaturday.getDate()); });
 
-document.querySelectorAll('[data-mini-calendar]').forEach((calendar) => {
-  const year = nextSaturday.getFullYear();
-  const month = nextSaturday.getMonth();
-  const firstDay = new Date(year, month, 1).getDay();
-  const totalDays = new Date(year, month + 1, 0).getDate();
-  const monthLabel = calendar.querySelector('[data-calendar-month]');
-  const days = calendar.querySelector('[data-calendar-days]');
-  monthLabel.textContent = nextSaturday.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-  for (let blank = 0; blank < firstDay; blank += 1) days.insertAdjacentHTML('beforeend', '<span class="is-empty" aria-hidden="true"></span>');
-  for (let day = 1; day <= totalDays; day += 1) {
-    const date = new Date(year, month, day);
-    const isSaturday = date.getDay() === 6;
-    const isNext = day === nextSaturday.getDate();
-    days.insertAdjacentHTML('beforeend', `<span class="${isSaturday ? 'is-event-day' : ''} ${isNext ? 'is-next-event' : ''}"${isNext ? ' aria-current="date"' : ''}>${day}</span>`);
+
+function scheduledDate(event) {
+  if (event.status !== 'scheduled' || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return null;
+  const date = new Date(event.date + 'T12:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === event.date
+    ? new Date(event.date + 'T12:00:00') : null;
+}
+
+function updateCalendar(events) {
+  const boards = document.querySelectorAll('[data-mini-calendar]');
+  if (!boards.length) return;
+  const todayKey = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Chicago', year:'numeric',month:'2-digit',day:'2-digit'})
+    .formatToParts().filter(part => part.type !== 'literal').sort((a,b) => ['year','month','day'].indexOf(a.type) - ['year','month','day'].indexOf(b.type))
+    .map(part => part.value).join('-');
+  const byDate = new Map();
+  for (const event of events) {
+    if (!scheduledDate(event)) continue;
+    if (!byDate.has(event.date)) byDate.set(event.date, []);
+    byDate.get(event.date).push(event.title);
   }
-});
+  const next = [...byDate.keys()].sort().find(key => key >= todayKey);
+  for (const calendar of boards) {
+    const days = calendar.querySelector('[data-calendar-days]');
+    const monthLabel = calendar.querySelector('[data-calendar-month]');
+    const legend = calendar.querySelector('[data-calendar-legend]');
+    const initial = new Date((next || todayKey) + 'T12:00:00');
+    let shown = new Date(initial.getFullYear(), initial.getMonth(), 1, 12);
+    function render() {
+      const year = shown.getFullYear();
+      const month = shown.getMonth();
+      const monthKey = year + '-' + String(month + 1).padStart(2,'0');
+      monthLabel.textContent = shown.toLocaleDateString('en-US', {month:'long',year:'numeric'});
+      if (legend) legend.hidden = ![...byDate.keys()].some(key => key.startsWith(monthKey));
+      days.replaceChildren();
+      for (let blank = 0; blank < shown.getDay(); blank++) {
+        const cell = document.createElement('span');
+        cell.className = 'is-empty';
+        cell.setAttribute('aria-hidden','true');
+        days.append(cell);
+      }
+      for (let day = 1; day <= new Date(year,month + 1,0).getDate(); day++) {
+        const cell = document.createElement('span');
+        const dayKey = monthKey + '-' + String(day).padStart(2,'0');
+        const titles = byDate.get(dayKey) || [];
+        const open = new Date(year,month,day).getDay() === 6;
+        const label = [String(day), ...(open ? ['Museum open'] : []), ...titles].join('. ');
+        cell.textContent = String(day);
+        cell.setAttribute('aria-label', label);
+        cell.setAttribute('role','img');
+        if (open || titles.length) {
+          cell.title = label;
+          cell.classList.add(titles.length ? 'is-concert-day' : 'is-event-day');
+        }
+        if (dayKey === todayKey) cell.setAttribute('aria-current','date');
+        days.append(cell);
+      }
+    }
+    for (const button of calendar.querySelectorAll('[data-calendar-step]')) {
+      if (button.dataset.ready) continue;
+      button.dataset.ready = 'true';
+      button.addEventListener('click', () => {
+        shown = new Date(shown.getFullYear(), shown.getMonth() + Number(button.dataset.calendarStep), 1, 12);
+        render();
+      });
+    }
+    render();
+  }
+}
+
+async function loadMuseumUpdate() {
+  const section = document.querySelector('[data-museum-update]');
+  if (!section) return;
+  const response = await fetch('data/museum-update.json', {cache:'no-store'});
+  if (!response.ok) return;
+  const update = await response.json();
+  if (update.published !== true || !update.title?.trim() || !update.summary?.trim()) return;
+  section.innerHTML = '<p class="eyebrow">Latest museum update</p><h2></h2><p data-update-body></p>';
+  section.querySelector('h2').textContent = update.title;
+  section.querySelector('[data-update-body]').textContent = update.summary;
+  const date = scheduledDate({status:'scheduled',date:update.date});
+  if (date) {
+    const time = document.createElement('time');
+    time.dateTime = update.date;
+    time.textContent = date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    section.querySelector('h2').before(time);
+  }
+  if (typeof update.photo === 'string' && /^\/?images\/[\w/-][\w /.-]*\.(?:avif|webp|png|jpe?g|gif)$/i.test(update.photo) && !update.photo.includes('..') && update.photo_alt?.trim()) {
+    const figure = document.createElement('figure');
+    const photo = document.createElement('img');
+    photo.src = update.photo.replace(/^\//,'');
+    photo.alt = update.photo_alt;
+    photo.loading = 'lazy';
+    figure.append(photo);
+    if (update.photo_caption?.trim()) {
+      const caption = document.createElement('figcaption');
+      caption.textContent = update.photo_caption;
+      figure.append(caption);
+    }
+    section.append(figure);
+  }
+  section.hidden = false;
+}
+
+loadMuseumData();
+loadMuseumUpdate().catch(() => {});
 
 if (embeddedPanel) {
   document.querySelectorAll('a[href="index.html"], a[href="#top"]').forEach((link) => link.addEventListener('click', (event) => {
