@@ -1,5 +1,35 @@
 [
   {
+    "title": "Sunday Night Sounds: Weathersby Quintet",
+    "status": "scheduled",
+    "date": "2027-01-03",
+    "time": "6–9 p.m. CT",
+    "location": "Jefferson Street Sound Museum",
+    "summary": "Curated by Fredrick Weathersby. $30 at the door; members free; first-season pass $330.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "title": "Sunday Night Sounds: Trevecca Jazz Quintet",
+    "status": "scheduled",
+    "date": "2027-01-17",
+    "time": "6–9 p.m. CT",
+    "location": "Jefferson Street Sound Museum",
+    "summary": "Curated by Fredrick Weathersby. $30 at the door; members free; first-season pass $330.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "title": "Sunday Night Sounds: Founders Day",
+    "status": "scheduled",
+    "date": "2027-01-31",
+    "time": "6–9 p.m. CT",
+    "location": "Jefferson Street Sound Museum",
+    "summary": "The Nashville African American Wind Symphony Quintet performs as we honor museum founder Lorenzo Washington during his birthday week. Curated by Fredrick Weathersby. $30 at the door; members free; first-season pass $330.",
+    "featured": false,
+    "published": true
+  },
+  {
     "title": "Monday Night Jazz",
     "status": "coming-soon",
     "date": "",
